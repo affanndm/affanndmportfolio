@@ -53,9 +53,9 @@ document.addEventListener("visibilitychange", () => {
 const pageEntering = () => performance.now() < 550 && !document.documentElement.dataset.projectTransition;
 
 animateElements(
-  [...document.querySelectorAll("[data-name-reveal]")],
-  { ...slideIn(9), clipPath: { from: "inset(0% 0% 37% 0%)", to: "inset(0% 0% 0% 0%)" } },
-  { duration: 420, stillRelevant: pageEntering },
+  [...document.querySelectorAll("[data-intro-enter]")],
+  slideIn(9),
+  { duration: 360, stagger: 62, stillRelevant: pageEntering },
 );
 
 animateElements(

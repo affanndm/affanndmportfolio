@@ -14,23 +14,15 @@
   src: url("@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-wght-normal.woff2") format("woff2");
 }
 
-@font-face {
-  font-family: "Newsreader";
-  font-style: normal;
-  font-weight: 200 800;
-  font-display: swap;
-  src: url("@fontsource-variable/newsreader/files/newsreader-latin-wght-normal.woff2") format("woff2");
-}
-
 :root {
   color-scheme: dark;
-  --background: #191a1c;
-  --heading: #f1f2f5;
-  --text: #d0d2d8;
-  --muted: #a4a8b3;
+  --background: #161719;
+  --heading: #eeeae2;
+  --text: #d4d0c8;
+  --muted: #aba8a3;
   --rule: #393c44;
   --link-underline: #737a89;
-  --accent: #bdd0f6;
+  --accent: #b9c9e8;
   --accent-ink: #151c2c;
   --sans: "Source Sans 3", "Segoe UI", sans-serif;
   --display: "Bricolage Grotesque", "Segoe UI", sans-serif;
@@ -140,14 +132,15 @@ a:focus-visible {
 
 .socials { gap: 0 0.75rem; }
 .intro-header h1 {
-  font-family: "Newsreader", Georgia, serif;
-  font-size: clamp(2.8rem, 7.4vw, 4.4rem);
-  font-weight: 560;
-  letter-spacing: -0.045em;
-  line-height: 1.06;
+  font-family: var(--sans);
+  font-size: clamp(2.5rem, 7vw, 3.75rem);
+  font-weight: 650;
+  letter-spacing: -0.043em;
+  line-height: 1.07;
   text-wrap: wrap;
 }
-.intro { max-width: 62ch; margin-block-start: 0.92rem; font-size: 1.125rem; }
+.intro { max-width: 60ch; margin-block-start: 0.85rem; font-size: 1.125rem; }
+.intro > span { display: block; }
 .section { margin-block-start: 1.8rem; }
 .section + .section { margin-block-start: 2.05rem; }
 
