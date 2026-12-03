@@ -44,7 +44,7 @@ function projectList(items, prefix) {
   return `<ul class="project-list project-rows" data-enter-list>${items.map(({ slug, title, detail, status }) => `
     <li>
       <div class="project-heading">
-        <h3><a class="row-title" href="${prefix}projects/${slug}/" target="_blank" rel="noopener" data-project-title="${slug}">${title}</a></h3>
+        <h3><a class="row-title" href="${prefix}projects/${slug}/" data-project-title="${slug}">${title}</a></h3>
         <span class="meta">${status}</span>
       </div>
       <p>${detail}</p>
@@ -67,8 +67,8 @@ const sharedShell = {
       const next = page >= 0 ? pageSequence[page + 1] : null;
       const pageTurn = previous || next ? `
         <nav class="page-turn" aria-label="Continue reading"${page === 1 ? ' id="projects"' : ""}>
-          ${previous ? `<a href="${prefix}${previous[2]}" target="_blank" rel="prev noopener"><span aria-hidden="true">←</span> ${previous[1]}</a>` : ""}
-          ${next ? `<a href="${prefix}${next[2]}" target="_blank" rel="next noopener">${next[1]} <span aria-hidden="true">→</span></a>` : ""}
+          ${previous ? `<a href="${prefix}${previous[2]}" rel="prev"><span aria-hidden="true">←</span> ${previous[1]}</a>` : ""}
+          ${next ? `<a href="${prefix}${next[2]}" rel="next">${next[1]} <span aria-hidden="true">→</span></a>` : ""}
         </nav>
       ` : "";
       const socials = socialLinks.map(([label, href]) => `<li><a href="${href}" target="_blank" rel="noopener">${label}</a></li>`);
@@ -76,11 +76,11 @@ const sharedShell = {
         .replace("<!-- selected-work -->", () => projectList(projects, prefix))
         .replace("<!-- research-projects -->", () => projectList(projects.filter(project => project.group === "research"), prefix))
         .replace("<!-- applied-projects -->", () => projectList(projects.filter(project => project.group === "applied"), prefix))
-        .replace("<!-- project-back -->", `<a class="small-link back-link" href="${prefix}" target="_blank" rel="noopener" data-project-back><span aria-hidden="true">←&nbsp;</span><span>Back to home</span></a>`)
+        .replace("<!-- project-back -->", `<a class="small-link back-link" href="${prefix}" data-project-back><span aria-hidden="true">←&nbsp;</span><span>Back to home</span></a>`)
         .replace("<!-- site-header -->", `
           <a class="skip-link" href="#main">Skip to content</a>
           <header class="site-header">
-            ${page === 0 ? '<span class="site-brand">Affan Nadeem</span>' : `<a class="site-brand" href="${prefix}" target="_blank" rel="noopener">Affan Nadeem</a>`}
+            ${page === 0 ? '<span class="site-brand">Affan Nadeem</span>' : `<a class="site-brand" href="${prefix}">Affan Nadeem</a>`}
             <ul class="socials" aria-label="Social and contact links">
               ${socials.join("")}
             </ul>

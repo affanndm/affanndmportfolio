@@ -142,6 +142,21 @@ function connectProjectBackLink(link) {
   const [url, label] = destination;
   link.href = url.href;
   link.lastElementChild.textContent = label;
+
+  link.addEventListener("click", event => {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+
+    const navigation = window.navigation;
+    const previous = navigation?.entries()[navigation.currentEntry.index - 1];
+    if (!previous?.url) return;
+
+    const previousUrl = new URL(previous.url);
+    previousUrl.hash = "";
+    if (previousUrl.href !== source.href) return;
+
+    event.preventDefault();
+    history.back();
+  });
 }
 
 connectProjectBackLink(document.querySelector("[data-project-back]"));
