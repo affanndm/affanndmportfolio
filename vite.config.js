@@ -40,14 +40,14 @@ function redirectDirectoryRoutes(server) {
   });
 }
 
-function projectList(items, prefix) {
-  return `<ul class="project-list project-rows" data-enter-list>${items.map(({ slug, title, detail, status }) => `
+function projectList(items, prefix, { compact = false } = {}) {
+  return `<ul class="project-list project-rows" data-enter-list>${items.map(({ slug, title, summary, detail, status }) => `
     <li>
       <div class="project-heading">
         <h3><a class="row-title" href="${prefix}projects/${slug}/" data-project-title="${slug}">${title}</a></h3>
         <span class="meta">${status}</span>
       </div>
-      <p>${detail}</p>
+      <p>${compact ? summary : detail}</p>
       <span class="project-rule" data-project-rule aria-hidden="true"></span>
     </li>
   `).join("")}</ul>`;
@@ -70,7 +70,7 @@ const sharedShell = {
       const socials = socialLinks.map(([label, href]) => `<li><a href="${href}" target="_blank" rel="noopener">${label}</a></li>`);
       return html
         .replace("<!-- site-icon -->", '<meta name="theme-color" content="#000000">\n    <link rel="icon" href="/favicon-ayn.svg" type="image/svg+xml" sizes="any">')
-        .replace("<!-- selected-work -->", () => projectList(projects, prefix))
+        .replace("<!-- selected-work -->", () => projectList(projects, prefix, { compact: true }))
         .replace("<!-- research-projects -->", () => projectList(projects.filter(project => project.group === "research"), prefix))
         .replace("<!-- applied-projects -->", () => projectList(projects.filter(project => project.group === "applied"), prefix))
         .replace("<!-- site-header -->", `
