@@ -127,49 +127,21 @@ function connectProjectBackLink(link) {
   if (!link || !document.referrer) return;
 
   const home = new URL(link.href);
-  const board = new URL("projects/", home);
   const source = new URL(document.referrer);
+  if (source.origin !== home.origin) return;
+
+  const returnLinks = [
+    [new URL("#work", home), "Back to home"],
+    [new URL("projects/", home), "Back to projects"],
+    [new URL("experience/#activities", home), "Back to experience"],
+  ];
   const sourcePath = source.pathname.replace(/index\.html$/, "");
-  if (source.origin !== home.origin || (sourcePath !== home.pathname && sourcePath !== board.pathname)) return;
+  const destination = returnLinks.find(([url]) => url.pathname === sourcePath);
+  if (!destination) return;
 
-  const fromBoard = sourcePath === board.pathname;
-  link.href = fromBoard ? board.href : new URL("#work", home).href;
-  if (fromBoard) link.lastElementChild.textContent = "Back to projects";
-
-  link.addEventListener("click", event => {
-    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-
-    const navigation = window.navigation;
-    const previous = navigation?.entries()[navigation.currentEntry.index - 1];
-    if (!previous?.url) return;
-
-    const previousUrl = new URL(previous.url);
-    previousUrl.hash = "";
-    if (previousUrl.href !== source.href) return;
-
-    event.preventDefault();
-    history.back();
-  });
+  const [url, label] = destination;
+  link.href = url.href;
+  link.lastElementChild.textContent = label;
 }
 
 connectProjectBackLink(document.querySelector("[data-project-back]"));
-
-const email = document.querySelector("[data-email-address]");
-const emailStatus = document.querySelector(".email-status");
-let clearEmailStatus;
-
-email.addEventListener("click", async event => {
-  if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || !navigator.clipboard?.writeText) return;
-
-  event.preventDefault();
-  try {
-    await navigator.clipboard.writeText(email.dataset.emailAddress);
-    emailStatus.textContent = "Email copied";
-    clearTimeout(clearEmailStatus);
-    clearEmailStatus = setTimeout(() => {
-      emailStatus.textContent = "";
-    }, 2300);
-  } catch {
-    window.location.assign(email.href);
-  }
-});

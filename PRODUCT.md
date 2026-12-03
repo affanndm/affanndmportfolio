@@ -10,7 +10,7 @@ People meeting Affan through school, projects, or professional opportunities sho
 
 ## Product Purpose
 
-A personal portfolio for Affan Nadeem, a high school student interested in finance, software, and computational biology. Home offers a short introduction, selected work, experience highlights, and an About me section. The text-only project board, experience page, and notes provide more depth.
+A personal portfolio for Affan Nadeem, a high school student interested in finance, software, and computational biology. Home offers a short introduction, selected work, experience highlights, and an About me section. The text-only project board and experience page provide more depth.
 
 ## Brand Personality
 
