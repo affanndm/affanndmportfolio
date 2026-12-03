@@ -9,10 +9,10 @@ const entries = {
   ...Object.fromEntries(projects.map(({ slug }) => [slug, `projects/${slug}/index.html`])),
 };
 
-const pageSequence = [
-  ["index.html", "Home", ""],
-  ["experience/index.html", "Experience", "experience/"],
-  ["projects/index.html", "Projects", "projects/"],
+const navigationLinks = [
+  ["Home", ""],
+  ["Experience", "experience/"],
+  ["Projects", "projects/"],
 ];
 
 const emailAddress = "nadeemaffan23@gmail.com";
@@ -62,31 +62,28 @@ const sharedShell = {
     handler(html, { filename }) {
       const segments = relative(import.meta.dirname, filename).split(/[\\/]/);
       const prefix = "../".repeat(segments.length - 1) || "./";
-      const page = pageSequence.findIndex(([file]) => file === segments.join("/"));
-      const previous = page > 0 ? pageSequence[page - 1] : null;
-      const next = page >= 0 ? pageSequence[page + 1] : null;
-      const pageTurn = previous || next ? `
-        <nav class="page-turn" aria-label="Continue reading"${page === 1 ? ' id="projects"' : ""}>
-          ${previous ? `<a href="${prefix}${previous[2]}" rel="prev"><span aria-hidden="true">←</span> ${previous[1]}</a>` : ""}
-          ${next ? `<a href="${prefix}${next[2]}" rel="next">${next[1]} <span aria-hidden="true">→</span></a>` : ""}
-        </nav>
-      ` : "";
+      const file = segments.join("/");
+      const navigation = navigationLinks.map(([label, path]) => {
+        const current = file === `${path}index.html` ? "page" : path && file.startsWith(path) ? "location" : "";
+        return `<li><a href="${prefix}${path}"${current ? ` aria-current="${current}"` : ""}>${label}</a></li>`;
+      });
       const socials = socialLinks.map(([label, href]) => `<li><a href="${href}" target="_blank" rel="noopener">${label}</a></li>`);
       return html
         .replace("<!-- selected-work -->", () => projectList(projects, prefix))
         .replace("<!-- research-projects -->", () => projectList(projects.filter(project => project.group === "research"), prefix))
         .replace("<!-- applied-projects -->", () => projectList(projects.filter(project => project.group === "applied"), prefix))
-        .replace("<!-- project-back -->", `<a class="small-link back-link" href="${prefix}" data-project-back><span aria-hidden="true">←&nbsp;</span><span>Back to home</span></a>`)
         .replace("<!-- site-header -->", `
           <a class="skip-link" href="#main">Skip to content</a>
           <header class="site-header">
-            ${page === 0 ? '<span class="site-brand">Affan Nadeem</span>' : `<a class="site-brand" href="${prefix}">Affan Nadeem</a>`}
+            ${file === entries.home ? '<span class="site-brand">Affan Nadeem</span>' : `<a class="site-brand" href="${prefix}">Affan Nadeem</a>`}
+            <nav class="site-nav" aria-label="Main navigation">
+              <ul>${navigation.join("")}</ul>
+            </nav>
             <ul class="socials" aria-label="Social and contact links">
               ${socials.join("")}
             </ul>
           </header>
         `)
-        .replace("<!-- page-turn -->", pageTurn)
         .replace("<!-- site-footer -->", '<footer class="site-footer">© 2026 Affan Nadeem</footer>');
     },
   },

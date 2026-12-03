@@ -10,7 +10,7 @@ function stopMotion() {
   running.clear();
 }
 
-async function animateElements(elements, properties, { duration, stagger = 0, stillRelevant }) {
+async function animateElements(elements, properties, { duration, delay = 0, stagger = 0, ease = "out(4)", stillRelevant }) {
   if (!elements.length || !prefersMotion()) return;
 
   try {
@@ -22,9 +22,9 @@ async function animateElements(elements, properties, { duration, stagger = 0, st
 
     const animation = waapi.animate(visible, {
       ...properties,
-      delay: (_target, index) => index * stagger,
+      delay: (_target, index) => delay + index * stagger,
       duration,
-      ease: "out(4)",
+      ease,
       onComplete(instance) {
         running.delete(instance);
         instance.revert();
@@ -51,11 +51,21 @@ document.addEventListener("visibilitychange", () => {
 });
 
 const pageEntering = () => performance.now() < 550 && !document.documentElement.dataset.projectTransition;
+const introEase = "cubic-bezier(0.42, 0, 0.23, 1)";
+
+animateElements(
+  [...document.querySelectorAll("[data-name-enter]")],
+  {
+    transform: { from: "translateY(0.3em)", to: "translateY(0)" },
+    opacity: { from: 0.65, to: 1 },
+  },
+  { duration: 390, stagger: 65, ease: introEase, stillRelevant: pageEntering },
+);
 
 animateElements(
   [...document.querySelectorAll("[data-intro-enter]")],
-  slideIn(9),
-  { duration: 360, stagger: 62, stillRelevant: pageEntering },
+  slideIn(6),
+  { duration: 300, delay: 115, stagger: 55, ease: introEase, stillRelevant: pageEntering },
 );
 
 animateElements(
@@ -122,41 +132,3 @@ window.addEventListener("pagereveal", event => {
   const activation = window.navigation?.activation;
   connectProjectTitle(event.viewTransition, activation?.from?.url, activation?.entry?.url);
 });
-
-function connectProjectBackLink(link) {
-  if (!link || !document.referrer) return;
-
-  const home = new URL(link.href);
-  const source = new URL(document.referrer);
-  if (source.origin !== home.origin) return;
-
-  const returnLinks = [
-    [new URL("#work", home), "Back to home"],
-    [new URL("projects/", home), "Back to projects"],
-    [new URL("experience/#activities", home), "Back to experience"],
-  ];
-  const sourcePath = source.pathname.replace(/index\.html$/, "");
-  const destination = returnLinks.find(([url]) => url.pathname === sourcePath);
-  if (!destination) return;
-
-  const [url, label] = destination;
-  link.href = url.href;
-  link.lastElementChild.textContent = label;
-
-  link.addEventListener("click", event => {
-    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-
-    const navigation = window.navigation;
-    const previous = navigation?.entries()[navigation.currentEntry.index - 1];
-    if (!previous?.url) return;
-
-    const previousUrl = new URL(previous.url);
-    previousUrl.hash = "";
-    if (previousUrl.href !== source.href) return;
-
-    event.preventDefault();
-    history.back();
-  });
-}
-
-connectProjectBackLink(document.querySelector("[data-project-back]"));
