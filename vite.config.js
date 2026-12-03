@@ -69,7 +69,7 @@ const sharedShell = {
       });
       const socials = socialLinks.map(([label, href]) => `<li><a href="${href}" target="_blank" rel="noopener">${label}</a></li>`);
       return html
-        .replace("<!-- site-icon -->", '<meta name="theme-color" content="#000000">\n    <link rel="icon" href="/favicon-ayn.svg" type="image/svg+xml" sizes="any">')
+        .replace("<!-- site-icon -->", '<meta name="theme-color" content="#000000">\n    <link rel="icon" href="/favicon-ayn-initial.svg" type="image/svg+xml" sizes="any">')
         .replace("<!-- selected-work -->", () => projectList(projects, prefix, { compact: true }))
         .replace("<!-- research-projects -->", () => projectList(projects.filter(project => project.group === "research"), prefix))
         .replace("<!-- applied-projects -->", () => projectList(projects.filter(project => project.group === "applied"), prefix))
