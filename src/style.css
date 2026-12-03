@@ -145,7 +145,6 @@ a:focus-visible {
 .plain-list strong { color: var(--heading); font-weight: 700; }
 .summary-heading { display: flex; flex-wrap: wrap; align-items: center; gap: 0 1rem; justify-content: space-between; }
 .home-summary .plain-list { margin-block-start: 0.2rem; }
-.about-me p { max-width: 65ch; margin-block-start: 0.45rem; }
 
 .small-link { color: var(--accent); }
 
