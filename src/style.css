@@ -142,6 +142,7 @@ a:focus-visible {
 }
 
 .plain-list li + li { margin-block-start: 0.2rem; }
+.home-page .plain-list { overflow-wrap: anywhere; }
 .plain-list li::marker { color: var(--muted); }
 .plain-list a { color: var(--accent); }
 .plain-list strong { color: var(--heading); font-weight: 700; }
@@ -195,6 +196,15 @@ a:focus-visible {
 .project-heading .meta { white-space: normal; }
 .project-board .project-rows { margin-block-start: 0.65rem; }
 .project-board .project-heading { display: grid; }
+
+.home-projects {
+  --project-gap: clamp(0.85rem, 3vw, 1.6rem);
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, max(7.2em, (100% - var(--project-gap)) / 2)), 1fr));
+  column-gap: var(--project-gap);
+}
+.project-rows.home-projects > li { padding-block: 0.45rem; }
+.home-projects p { overflow-wrap: anywhere; }
 
 .section-nav {
   margin-block-start: 0.55rem;
