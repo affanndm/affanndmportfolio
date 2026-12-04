@@ -98,7 +98,7 @@ const sharedShell = {
         .replace("<!-- site-header -->", `
           <a class="skip-link" href="#main">Skip to content</a>
           <header class="site-header">
-            ${file === entries.home ? '<span class="site-brand">Affan Nadeem</span>' : `<a class="site-brand" href="${prefix}">Affan Nadeem</a>`}
+            <a class="site-brand" href="${prefix}">Affan Nadeem</a>
             <nav class="site-nav" aria-label="Main navigation">
               <ul>${navigation.join("")}</ul>
             </nav>

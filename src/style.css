@@ -2,8 +2,8 @@
   font-family: "Source Sans 3";
   font-style: normal;
   font-weight: 200 900;
-  font-display: swap;
-  src: url("@fontsource-variable/source-sans-3/files/source-sans-3-latin-wght-normal.woff2") format("woff2");
+  font-display: block;
+  src: url("@fontsource-variable/source-sans-3/files/source-sans-3-latin-wght-normal.woff2?inline") format("woff2");
 }
 
 @font-face {
@@ -32,6 +32,7 @@
   font-family: var(--sans);
   line-height: 1.55;
   scroll-padding-block-start: 1.25rem;
+  scrollbar-gutter: stable both-edges;
 }
 
 * { box-sizing: border-box; }
@@ -287,7 +288,7 @@ a:focus-visible {
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  main h1, .intro {
+  main h1:not(.page-name), .intro {
     animation: text-fade 220ms ease-out;
   }
 
