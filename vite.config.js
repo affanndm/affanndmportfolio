@@ -24,6 +24,18 @@ const socialLinks = [
   ["Email", gmailCompose],
 ];
 
+const navigationPrefetch = JSON.stringify({
+  prefetch: [{
+    where: {
+      and: [
+        { href_matches: "/*" },
+        { selector_matches: 'a:not([target]):not([href^="#"]):not([aria-current="page"])' },
+      ],
+    },
+    eagerness: "eager",
+  }],
+});
+
 const directoryRoutes = new Set(Object.values(entries)
   .filter(file => file !== "index.html")
   .map(file => `/${file.replace(/\/index\.html$/, "")}`));
@@ -41,14 +53,13 @@ function redirectDirectoryRoutes(server) {
 }
 
 function projectList(items, prefix, { compact = false } = {}) {
-  return `<ul class="project-list project-rows${compact ? " home-projects" : ""}" data-enter-list>${items.map(({ slug, title, shortTitle = title, summary, detail, status }) => `
+  return `<ul class="project-list project-rows${compact ? " home-projects" : ""}">${items.map(({ slug, title, shortTitle = title, summary, detail, status }) => `
     <li>
       <div class="project-heading">
-        <h3><a class="row-title" href="${prefix}projects/${slug}/" data-project-title="${slug}">${compact ? shortTitle : title}</a></h3>
+        <h3><a class="row-title" href="${prefix}projects/${slug}/">${compact ? shortTitle : title}</a></h3>
         ${compact ? "" : `<span class="meta">${status}</span>`}
       </div>
       <p>${compact ? summary : detail}</p>
-      <span class="project-rule" data-project-rule aria-hidden="true"></span>
     </li>
   `).join("")}</ul>`;
 }
@@ -85,7 +96,10 @@ const sharedShell = {
             </ul>
           </header>
         `)
-        .replace("<!-- site-footer -->", '<footer class="site-footer">© 2026 Affan Nadeem</footer>');
+        .replace("<!-- site-footer -->", `
+          <footer class="site-footer">© 2026 Affan Nadeem</footer>
+          <script type="speculationrules">${navigationPrefetch}</script>
+        `);
     },
   },
 };

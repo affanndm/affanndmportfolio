@@ -1,5 +1,3 @@
-import { playSectionMotion } from "./main.js";
-
 const tablist = document.querySelector("[data-experience-tabs]");
 const main = document.querySelector("#main");
 const tabs = [...tablist.querySelectorAll("a")].map(link => ({
@@ -44,19 +42,17 @@ function syncLocation() {
   if (restoreFocus) selected.link.focus({ preventScroll: true });
 }
 
-function activate(tab, animate = false) {
-  const changed = tab.panel.hidden;
+function activate(tab) {
   if (location.hash !== tab.link.hash) history.pushState(null, "", tab.link.hash);
   selectTab(tab);
   tab.link.focus();
-  if (changed && animate) playSectionMotion(tab.panel);
 }
 
 tablist.addEventListener("click", event => {
   const tab = tabs.find(item => item.link === event.target.closest("a"));
   if (!tab || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
   event.preventDefault();
-  activate(tab, event.detail > 0);
+  activate(tab);
 });
 
 tablist.addEventListener("keydown", event => {
