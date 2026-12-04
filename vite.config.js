@@ -74,6 +74,7 @@ const sharedShell = {
       const segments = relative(import.meta.dirname, filename).split(/[\\/]/);
       const prefix = "../".repeat(segments.length - 1) || "./";
       const file = segments.join("/");
+      const nameElement = file === entries.home ? "h1" : "p";
       const navigation = navigationLinks.map(([label, path]) => {
         const current = file === `${path}index.html` ? "page" : path && file.startsWith(path) ? "location" : "";
         return `<li><a href="${prefix}${path}"${current ? ` aria-current="${current}"` : ""}>${label}</a></li>`;
@@ -81,6 +82,7 @@ const sharedShell = {
       const socials = socialLinks.map(([label, href]) => `<li><a href="${href}" target="_blank" rel="noopener">${label}</a></li>`);
       return html
         .replace("<!-- site-icon -->", '<meta name="theme-color" content="#000000">\n    <link rel="icon" href="/favicon-ayn-initial.svg" type="image/svg+xml" sizes="any">')
+        .replace("<!-- site-name -->", `<${nameElement} class="page-name">Affan Nadeem</${nameElement}>`)
         .replace("<!-- selected-work -->", () => projectList(projects, prefix, { compact: true }))
         .replace("<!-- research-projects -->", () => projectList(projects.filter(project => project.group === "research"), prefix))
         .replace("<!-- applied-projects -->", () => projectList(projects.filter(project => project.group === "applied"), prefix))
