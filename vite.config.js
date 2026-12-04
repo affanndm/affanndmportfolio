@@ -24,12 +24,21 @@ const socialLinks = [
   ["Email", gmailCompose],
 ];
 
+const otherPageLink = 'a:not([target]):not([href^="#"]):not([aria-current="page"])';
 const navigationPrefetch = JSON.stringify({
   prefetch: [{
     where: {
       and: [
         { href_matches: "/*" },
-        { selector_matches: 'a:not([target]):not([href^="#"]):not([aria-current="page"])' },
+        { selector_matches: `.site-nav ${otherPageLink}` },
+      ],
+    },
+    eagerness: "immediate",
+  }, {
+    where: {
+      and: [
+        { href_matches: "/*" },
+        { selector_matches: `${otherPageLink}:not(.site-nav a)` },
       ],
     },
     eagerness: "eager",
