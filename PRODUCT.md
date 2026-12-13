@@ -14,7 +14,7 @@ A personal portfolio for Affan Nadeem, a high school student interested in finan
 
 ## Brand Personality
 
-Plainspoken, curious, and precise. Eric Chen’s portfolio informs the small, linked pages. Roy Lu’s portfolio informs the dark theme and compact layout. Source Sans 3 sets the name across the site, prose, and contact links. Bricolage Grotesque sets the other headings, with monospace for metadata.
+Plainspoken, curious, and precise. Eric Chen’s portfolio informs the small, linked pages, typography, and open spacing. Roy Lu’s portfolio informs the dark theme. Use Eric’s exact system font stack, Helvetica Neue, Helvetica, Arial, sans-serif, throughout, with a bold name and lighter section headings. Keep the homepage within a laptop viewport with spacing that adapts to shorter screens.
 
 ## Anti-references
 

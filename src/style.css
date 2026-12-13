@@ -1,19 +1,3 @@
-@font-face {
-  font-family: "Source Sans 3";
-  font-style: normal;
-  font-weight: 200 900;
-  font-display: block;
-  src: url("@fontsource-variable/source-sans-3/files/source-sans-3-latin-wght-normal.woff2?inline") format("woff2");
-}
-
-@font-face {
-  font-family: "Bricolage Grotesque";
-  font-style: normal;
-  font-weight: 200 800;
-  font-display: swap;
-  src: url("@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-wght-normal.woff2") format("woff2");
-}
-
 :root {
   color-scheme: dark;
   --background: #161719;
@@ -24,29 +8,29 @@
   --link-underline: #737a89;
   --accent: #b9c9e8;
   --accent-ink: #151c2c;
-  --sans: "Source Sans 3", "Segoe UI", sans-serif;
-  --display: "Bricolage Grotesque", "Segoe UI", sans-serif;
-  --mono: Consolas, ui-monospace, Menlo, monospace;
+  --sans: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --display: var(--sans);
+  --mono: var(--sans);
   background: var(--background);
   color: var(--text);
   font-family: var(--sans);
-  line-height: 1.55;
+  line-height: 1.5;
   scroll-padding-block-start: 1.25rem;
   scrollbar-gutter: stable both-edges;
 }
 
 * { box-sizing: border-box; }
-body { margin: 0; font-size: 1.0625rem; }
+body { margin: 0; font-size: 1rem; }
 
 .page {
   display: flex;
   flex-direction: column;
   min-height: 100svh;
-  width: min(100% - 3rem, 47rem);
+  width: min(100% - 3rem, 46rem);
   margin-inline: auto;
 }
 
-main { flex: 1; padding-block-start: clamp(1.7rem, 4vw, 2.6rem); }
+main { flex: 1; padding-block-start: 1.5rem; }
 main:focus { outline: none; }
 h1, h2, h3, p { margin: 0; }
 h1, h2, h3 { color: var(--heading); font-family: var(--display); }
@@ -60,8 +44,8 @@ h1 {
   overflow-wrap: anywhere;
 }
 
-h2 { font-size: 1.125rem; font-weight: 650; line-height: 1.35; }
-h3 { font-size: 1rem; font-weight: 620; line-height: 1.4; }
+h2 { font-size: 1rem; font-weight: 500; line-height: 1.5; }
+h3 { font-size: 1rem; font-weight: 500; line-height: 1.5; }
 
 a {
   color: inherit;
@@ -108,7 +92,7 @@ a:focus-visible {
 }
 
 .meta, .small-link, .note-meta, .recognition-list time, .site-footer, .source-line {
-  font: 400 0.8125rem/1.45 var(--mono);
+  font: 400 0.875rem/1.45 var(--sans);
 }
 
 .socials, .site-nav ul, .project-list, .recognition-list {
@@ -121,23 +105,23 @@ a:focus-visible {
 .page-name {
   color: var(--heading);
   font-family: var(--sans);
-  font-size: clamp(2.5rem, 7vw, 3.75rem);
-  font-weight: 650;
-  letter-spacing: -0.043em;
-  line-height: 1.12;
+  font-size: 2.25rem;
+  font-weight: 700;
+  letter-spacing: normal;
+  line-height: 2.5rem;
   text-wrap: wrap;
   overflow-wrap: anywhere;
 }
 .page-name + :is(h1, .case-study) { margin-block-start: 1rem; }
-.intro { max-width: 60ch; margin-block-start: 0.85rem; font-size: 1.125rem; }
+.intro { max-width: 75ch; margin-block-start: 1.5rem; font-size: 1rem; }
 .intro > span { display: block; text-wrap: pretty; }
 .intro > span + span { margin-block-start: 0.15rem; }
 .section { margin-block-start: 1.8rem; }
 .section + .section { margin-block-start: 2.05rem; }
-.home-page main > .section { margin-block-start: 1.25rem; }
-.home-page .intro { margin-block-start: 0.5rem; line-height: 1.4; }
-.home-page .plain-list { line-height: 1.4; }
-.home-page .project-list p { line-height: 1.35; }
+.home-page main > .section { margin-block-start: 1.5rem; }
+.home-page .intro { margin-block-start: 1.5rem; line-height: 1.5; }
+.home-page .plain-list { line-height: 1.5; }
+.home-page .project-list p { line-height: 1.5; }
 .home-page .small-link { min-height: 2rem; }
 
 .plain-list {
@@ -146,7 +130,7 @@ a:focus-visible {
   padding-inline-start: 1.15rem;
 }
 
-.plain-list li + li { margin-block-start: 0.2rem; }
+.plain-list li + li { margin-block-start: 0.25rem; }
 .home-page .plain-list { overflow-wrap: anywhere; }
 .plain-list li::marker { color: var(--muted); }
 .plain-list a { color: var(--accent); }
@@ -180,7 +164,7 @@ a:focus-visible {
 .project-list { margin-block-start: 0.4rem; }
 .project-list > li { padding-block: 0.68rem 0.9rem; border-block-end: 1px solid var(--rule); }
 .project-list > li:first-child { padding-block-start: 0.35rem; }
-.row-title { color: var(--heading); font-weight: 630; text-decoration-color: var(--link-underline); }
+.row-title { color: var(--heading); font-weight: 500; text-decoration-color: var(--link-underline); }
 .project-list p { max-width: 65ch; margin-block-start: 0.18rem; }
 .meta, .note-meta, .recognition-list time, .site-footer { color: var(--muted); }
 .meta, .recognition-list time { white-space: nowrap; }
@@ -199,7 +183,7 @@ a:focus-visible {
   grid-template-columns: repeat(auto-fit, minmax(min(100%, max(7.2em, (100% - var(--project-gap)) / 2)), 1fr));
   column-gap: var(--project-gap);
 }
-.project-rows.home-projects > li { padding-block: 0.65rem; }
+.project-rows.home-projects > li { padding-block: 0.75rem; }
 .home-projects p { margin-block-start: 0.3rem; overflow-wrap: anywhere; }
 
 .section-nav {
@@ -285,19 +269,20 @@ a:focus-visible {
 .home-page .site-footer { margin-block-start: 0.85rem; padding-block: 0.6rem; }
 
 @media (min-width: 700px) and (max-height: 800px) {
-  .home-page main { padding-block-start: 1rem; }
-  .home-page main > .section { margin-block-start: 1rem; }
+  .home-page main > .section { margin-block-start: 1.25rem; }
 }
 
 @media (min-width: 700px) and (max-height: 750px) {
-  .home-page main > .section { margin-block-start: 0.7rem; }
+  .home-page main > .section { margin-block-start: 0.75rem; }
+  .home-page .project-rows.home-projects > li { padding-block: 0.5rem; }
 }
 
 @media (min-width: 700px) and (max-height: 700px) {
   .home-page { font-size: 1rem; }
-  .home-page main { padding-block-start: 0.6rem; }
-  .home-page main > .section { margin-block-start: 0.25rem; }
-  .home-page .intro { font-size: 1.0625rem; }
+  main { padding-block-start: 1rem; }
+  .home-page main > .section { margin-block-start: 0.35rem; }
+  .home-page .small-link { min-height: 1.5rem; }
+  .home-page .intro { font-size: 1rem; margin-block-start: 1rem; }
   .home-page .project-rows.home-projects > li { padding-block: 0.45rem; }
   .home-page .home-projects p { margin-block-start: 0.18rem; }
   .home-page .site-footer { margin-block-start: 0.5rem; padding-block: 0.45rem; }
