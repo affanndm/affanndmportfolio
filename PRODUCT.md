@@ -23,6 +23,7 @@ Marquees, immersive carousels, oversized headlines, and decorative imagery compe
 ## Design Principles
 
 - Keep the introduction readable at a glance.
+- Render all visible text and browser titles in lowercase.
 - Show concrete projects and give collaborators credit.
 - Use motion to introduce the page and acknowledge interaction.
 - Keep all core content and links available in plain HTML.
