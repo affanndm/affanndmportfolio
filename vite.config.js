@@ -83,7 +83,7 @@ const sharedShell = {
       const segments = relative(import.meta.dirname, filename).split(/[\\/]/);
       const prefix = "../".repeat(segments.length - 1) || "./";
       const file = segments.join("/");
-      const nameElement = file === entries.home ? "h1" : "p";
+      const nameElement = [entries.home, entries.experience, entries.projects].includes(file) ? "h1" : "p";
       const navigation = navigationLinks.map(([label, path]) => {
         const current = file === `${path}index.html` ? "page" : path && file.startsWith(path) ? "location" : "";
         return `<li><a href="${prefix}${path}"${current ? ` aria-current="${current}"` : ""}>${label}</a></li>`;
