@@ -18,8 +18,8 @@ export const projects = [
   {
     slug: "raf",
     title: "RAF Variant Effects",
-    summary: "Do effects in a protein domain carry over to the whole protein?",
-    detail: "A science fair study exploring how protein context shapes mutation effects, and when measurements from isolated regions reflect the behaviour of full-length RAF proteins.",
+    summary: "Mutation effects in protein fragments and whole proteins.",
+    detail: "A science fair study asking whether mutation effects measured in protein fragments carry over to full-length RAF proteins, using published experimental data.",
     status: "Science fair · In progress",
     group: "research",
   },
